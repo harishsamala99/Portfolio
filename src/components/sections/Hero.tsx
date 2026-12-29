@@ -97,7 +97,7 @@ export const Hero = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-3 mt-5">
                   <div className="rounded-xl border border-border p-4">
-                    <p className="text-2xl font-bold">2+</p>
+                    <p className="text-2xl font-bold">3+</p>
                     <p className="text-xs text-muted-foreground mt-1">Years experience</p>
                   </div>
                   <div className="rounded-xl border border-border p-4">

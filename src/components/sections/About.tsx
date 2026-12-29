@@ -1,7 +1,7 @@
 import { Code2, Rocket } from "lucide-react";
 
 const stats = [
-  { icon: Code2, value: "2+", label: "Years Experience" },
+  { icon: Code2, value: "3+", label: "Years Experience" },
   { icon: Rocket, value: "5+", label: "Projects Completed" },
   
 ];
