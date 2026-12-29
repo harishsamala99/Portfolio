@@ -17,14 +17,14 @@ const projects = [
   },
   {
     id: 2,
-    title: "AI Chat Assistant",
+    title: "AI Automation Solutions",
     description:
-      "An intelligent chatbot powered by GPT-4 with context awareness and multi-language support.",
+      "Intelligent workflows using LLMs, semantic search, automation, and data-driven integrations.",
     image: "/placeholder.svg",
-    tags: ["Python", "OpenAI", "FastAPI", "Redis"],
+    tags: ["Python", "OpenAI", "FastAPI", "n8n"],
     category: "AI/ML",
-    github: "https://github.com",
-    live: "https://example.com",
+    github: "https://github.com/harishsamala99",
+    live: "",
     featured: true,
   },
   {

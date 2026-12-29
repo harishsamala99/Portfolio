@@ -1,19 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { ModeToggle } from "../ThemeSwitcher";
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/components/ui/dialog";
-
 const navLinks = [
   { label: "About", href: "#about" },
+  { label: "Education", href: "#education" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
@@ -26,31 +16,19 @@ const socialLinks = [
 ];
 
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/80 backdrop-blur-lg border-b border-border`}
-    >
-      <nav className="container mx-auto px-6 py-4">
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/90 backdrop-blur-xl border-b border-border/80">
+      <nav className="container mx-auto px-6 py-3">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a
             href="#"
-            className="text-lg md:text-xl font-bold tracking-tight text-foreground hover:text-primary transition-colors"
+            className="flex items-center gap-2 text-base font-bold tracking-tight text-foreground hover:text-primary transition-colors"
           >
-            <span className="text-primary">&lt;</span>
-            Harish Samala
-            <span className="text-primary">/&gt;</span>
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground text-sm">HS</span>
+            <span className="hidden sm:inline">Harish Samala</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -66,6 +44,17 @@ export const Navbar = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/Harish_Samala.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Harish Samala resume"
+                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Resume
+                </a>
+              </li>
             </ul>
 
             <div className="flex items-center gap-3">
@@ -83,34 +72,6 @@ export const Navbar = () => {
               ))}
             </div>
             <ModeToggle />
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button size="sm" className="glow-subtle">
-                  <img src="/pdf-logo.svg" alt="PDF" className="w-4 h-4 mr-2 inline-block" />
-                  Download CV
-                </Button>
-              </DialogTrigger>
-
-              <DialogContent className="max-w-4xl w-[90%]">
-                <DialogHeader>
-                  <DialogTitle>Resume — Quick View</DialogTitle>
-                  <DialogDescription>Preview the PDF below. You can download a copy if needed.</DialogDescription>
-                </DialogHeader>
-
-                <div className="w-full h-[70vh] mt-4">
-                  <iframe src="/Harish.S.pdf" className="w-full h-full" title="Resume preview" />
-                </div>
-
-                <DialogFooter>
-                  <a href="/Harish.S.pdf" download="Harish-Samala-Resume.pdf" rel="noopener noreferrer">
-                    <Button size="sm" className="mt-2">
-                      <img src="/pdf-logo.svg" alt="PDF" className="w-4 h-4 mr-2 inline-block" />
-                      Download
-                    </Button>
-                  </a>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -138,6 +99,18 @@ export const Navbar = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/Harish_Samala.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Harish Samala resume"
+                  className="text-foreground hover:text-primary transition-colors"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Resume
+                </a>
+              </li>
             </ul>
             <div className="flex items-center gap-4 mt-4 pt-4 border-t border-border">
               {socialLinks.map((link) => (
@@ -157,33 +130,6 @@ export const Navbar = () => {
             <div className="mt-4">
               <ModeToggle />
             </div>
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button size="sm" className="mt-4 w-full">
-                  <img src="/pdf-logo.svg" alt="PDF" className="w-4 h-4 mr-2 inline-block" />
-                  Download CV
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-4xl w-[95%]">
-                <DialogHeader>
-                  <DialogTitle>Resume — Quick View</DialogTitle>
-                  <DialogDescription>Preview the PDF below. You can download a copy if needed.</DialogDescription>
-                </DialogHeader>
-
-                <div className="w-full h-[70vh] mt-4">
-                  <iframe src="/Harish.S.pdf" className="w-full h-full" title="Resume preview" />
-                </div>
-
-                <DialogFooter>
-                  <a href="/Harish.S.pdf" download="Harish-Samala-Resume.pdf" rel="noopener noreferrer">
-                    <Button size="sm" className="mt-2">
-                      <img src="/pdf-logo.svg" alt="PDF" className="w-4 h-4 mr-2 inline-block" />
-                      Download
-                    </Button>
-                  </a>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
           </div>
         )}
       </nav>

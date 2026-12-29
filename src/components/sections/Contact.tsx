@@ -1,15 +1,7 @@
 import { Mail, MapPin, Send, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
 
 export const Contact = () => {
-  const [name, setName] = useState("");
-
-  useEffect(() => {
-    // Dynamically set the name when the component mounts
-    setName("Harish");
-  }, []);
-
   return (
     <section id="contact" className="py-24">
       <div className="container mx-auto px-6">
@@ -19,12 +11,6 @@ export const Contact = () => {
           <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">
             Get In <span className="text-gradient">Touch</span>
           </h2>
-
-          {name && (
-            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
-              - {name}
-            </h3>
-          )}
 
           <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
             I'm currently open to new opportunities and my inbox is always open.

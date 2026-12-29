@@ -1,4 +1,4 @@
-import { Code2, Coffee, Rocket, Users } from "lucide-react";
+import { Code2, Rocket } from "lucide-react";
 
 const stats = [
   { icon: Code2, value: "2+", label: "Years Experience" },
